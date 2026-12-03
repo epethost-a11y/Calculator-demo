@@ -10,8 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -oq Calculator-v2.zip
+      - name: Unzip newest project zip
+        run: unzip -oq "$(ls Calculator-v*.zip | sort -V | tail -1)"
 
       - uses: actions/setup-java@v4
         with:
